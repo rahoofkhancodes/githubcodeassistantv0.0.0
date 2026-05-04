@@ -1,0 +1,102 @@
+[
+  {
+    "id": "tc_001",
+    "name": "Repo loader — ignore dirs",
+    "question": "How does the repo loader skip node_modules and other irrelevant directories?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["repo_loader.py"],
+    "expected_keywords": ["_IGNORE_DIRS", "node_modules"],
+    "notes": "Tests that the _IGNORE_DIRS constant and in-place pruning logic are retrieved"
+  },
+  {
+    "id": "tc_002",
+    "name": "Python chunker — AST strategy",
+    "question": "How does the Python code chunker split files into chunks?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["code_chunker.py"],
+    "expected_keywords": ["ast", "FunctionDef", "ClassDef"],
+    "notes": "Tests AST-based chunking description"
+  },
+  {
+    "id": "tc_003",
+    "name": "Line chunker — sliding window",
+    "question": "What is the sliding window strategy used for non-Python files?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["line_chunker.py"],
+    "expected_keywords": ["window", "overlap"],
+    "notes": "Tests line chunker window/overlap parameters"
+  },
+  {
+    "id": "tc_004",
+    "name": "RAG search — multi-repo",
+    "question": "How does the RAG service search across multiple repos at once?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["rag_service.py"],
+    "expected_keywords": ["per_repo_k", "all_results"],
+    "notes": "Tests cross-repo search budget and re-ranking logic"
+  },
+  {
+    "id": "tc_005",
+    "name": "Redis memory — insertion order",
+    "question": "How is chat history stored and retrieved from Redis?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["memory_service.py"],
+    "expected_keywords": ["LPUSH", "LRANGE"],
+    "notes": "Tests Redis LPUSH/LRANGE and message ordering"
+  },
+  {
+    "id": "tc_006",
+    "name": "Startup sequence",
+    "question": "What happens during application startup? What services are initialised and in what order?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["main.py"],
+    "expected_keywords": ["RAGService", "ChatBotModel", "MemoryService", "ChatHandler"],
+    "notes": "Tests lifespan startup order explanation"
+  },
+  {
+    "id": "tc_007",
+    "name": "Groq model — API call",
+    "question": "How does the assistant call the Groq LLM API?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["groq_model.py"],
+    "expected_keywords": ["groq", "chat_response"],
+    "notes": "Tests Groq client wrapper retrieval"
+  },
+  {
+    "id": "tc_008",
+    "name": "Admin token — auth",
+    "question": "How is the admin token verified for the repos endpoint?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["repos.py"],
+    "expected_keywords": ["admin_token", "Bearer"],
+    "notes": "Tests bearer token auth logic"
+  },
+  {
+    "id": "tc_009",
+    "name": "FAISS — cosine similarity",
+    "question": "How is cosine similarity achieved with the FAISS index?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["FAISS_RAG.py"],
+    "expected_keywords": ["normalize_L2", "IndexFlatIP"],
+    "notes": "Tests FAISS L2 normalization + inner product = cosine"
+  },
+  {
+    "id": "tc_010",
+    "name": "Config — settings object",
+    "question": "How is application configuration managed? Where are environment variables read?",
+    "repo": null,
+    "top_k": 5,
+    "expected_files": ["config.py"],
+    "expected_keywords": ["Settings", "pydantic"],
+    "notes": "Tests pydantic-settings config explanation"
+  }
+]

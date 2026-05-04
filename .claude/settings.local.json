@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"c:/Users/idesi/OneDrive/Desktop/GitHubCodeAssistant_v.0.0.0/eval\")",
+      "Bash(mkdir -p \"c:/Users/idesi/OneDrive/Desktop/GitHubCodeAssistant_v.0.0.0/ui/pages\")"
+    ]
+  }
+}

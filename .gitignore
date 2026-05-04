@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv
+ChatBotEnviron/
+
+# Environment variables — never commit secrets
+.env
+
+# Generated evaluation output
+results.json
+eval/results/
+
+# FAISS indexes and cloned repos — large binary files, rebuilt on demand
+data/indexes/
+data/repos/
+
+# HuggingFace model cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db

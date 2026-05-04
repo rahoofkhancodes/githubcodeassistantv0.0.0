@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+
+  api:
+    build: ./infra
+    ports:
+      - "8000:8000"
+    volumes:
+      - indexes_data:/app/data/indexes   # FAISS indexes — persisted across restarts
+      - repos_data:/app/data/repos       # cloned git repos
+      - hf_cache:/root/.cache/huggingface  # embedding model — avoid re-download
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes   # AOF — survive container restarts
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  indexes_data:
+  repos_data:
+  redis_data:
+  hf_cache:

@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+
+    {
+      "name": "FASTAPI (Uvicorn)",
+      "type": "python",
+      "python": "${workspaceFolder}/ChatBotEnviron/Scripts/python.exe",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--reload",
+        "--port",
+        "8000"
+      ],
+      "jinja": true,
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Run script: build_rag_index",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/build_rag_index.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

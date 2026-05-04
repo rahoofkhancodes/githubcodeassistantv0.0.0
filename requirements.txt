@@ -1,0 +1,27 @@
+# Web framework
+fastapi
+uvicorn[standard]
+
+# Configuration
+python-dotenv
+pydantic
+pydantic-settings
+
+# LLM
+groq
+
+# RAG / embeddings
+sentence-transformers
+faiss-cpu
+PyPDF2
+numpy
+
+# Memory
+redis
+
+# HTTP client (used by sentence-transformers internally)
+httpx>=0.26.5
+
+# UI
+streamlit
+requests

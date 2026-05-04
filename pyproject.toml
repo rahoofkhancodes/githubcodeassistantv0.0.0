@@ -1,0 +1,7 @@
+[project]
+name = "github-code-assistant"
+version = "0.1.0"
+description = "RAG-powered code assistant for querying GitHub repositories using FAISS and Groq"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
